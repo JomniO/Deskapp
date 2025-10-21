@@ -1,0 +1,95 @@
+/* --- General Styles --- */
+.root {
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-background-color: #1E2125; /* Dark background for the main content */
+}
+
+/* --- Side Menu --- */
+.side-menu {
+    -fx-background-color: #292C31; /* Slightly lighter dark for the menu */
+    -fx-padding: 20 0 20 0;
+    -fx-spacing: 10;
+    -fx-alignment: TOP_CENTER;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A6B2C0; /* Light grey text for readability */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 0;
+    -fx-pref-width: 180;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #3A3E45;
+    -fx-text-fill: white;
+}
+
+/* Style for the currently selected menu item */
+.menu-button:focused {
+    -fx-background-color: #0078D7; /* A bright accent color */
+    -fx-text-fill: white;
+}
+
+/* --- Top Bar / Header --- */
+.header {
+    -fx-background-color: #292C31;
+    -fx-padding: 5 20;
+    -fx-min-height: 50;
+}
+
+.profile-section {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+
+.username-label {
+    -fx-text-fill: #EAEAEA;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.profile-initials-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+/* --- Profile Dropdown Menu --- */
+.profile-dropdown {
+    -fx-background-color: #3A3E45;
+    -fx-background-radius: 8;
+    -fx-padding: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 5);
+}
+
+.dropdown-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A6B2C0;
+    -fx-font-size: 13px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 5;
+    -fx-pref-width: 150;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.dropdown-item:hover {
+    -fx-background-color: #4A4E55;
+    -fx-text-fill: white;
+}
+
+/* --- Main Content Area --- */
+.content-area {
+    -fx-padding: 20;
+}
+
+.welcome-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EAEAEA;
+}

@@ -1,0 +1,32 @@
+package Controllers;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class Database {
+    private static final String URL = "jdbc:mysql://127.0.0.1:3306/deskapp?useUnicode=true";
+    private static final String USER = "root";
+    private static final String PASSWORD = ""; // change if needed
+
+    public static Connection getConnection() {
+        try {
+            Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+            System.out.println("Database connected successfully!");
+            return conn;
+        } catch (SQLException e) {
+            System.out.println("Failed to connect to database!");
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static void main(String[] args) {
+        Connection conn = getConnection();
+        if (conn != null) {
+            System.out.println("Connection is working!");
+        } else {
+            System.out.println("Connection failed!");
+        }
+    }
+}
