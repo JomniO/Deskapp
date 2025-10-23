@@ -85,8 +85,9 @@ public class LoginController {
                             rs.getInt("id"),
                             rs.getString("username"),
                             rs.getString("email"),
-                            storedHash, // Store the hash, not the plain password
-                            rs.getString("role")
+                            storedHash, // password hash
+                            rs.getString("role"),
+                            rs.getString("image") // ✅ assign image here
                     );
 
                     // Use SessionManager to "log in" the user

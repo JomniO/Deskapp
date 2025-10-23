@@ -3,23 +3,19 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.layout.StackPane?>
 
-<!--
-    The fx:controller attribute links this FXML file to its controller class.
-    The fx:id="mainPane" attribute is the crucial link for the main content area.
--->
 <BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="Controllers.DashboardController"
             prefWidth="900" prefHeight="600"
             stylesheets="@/Resources/Styles/dashboard.css">
 
-    <!-- TOP HEADER SECTION -->
+    <!-- TOP HEADER -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header">
             <padding>
@@ -28,15 +24,12 @@
             <Label text="My Dashboard" styleClass="header-title"/>
             <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
                 <StackPane>
-                    <!-- This HBox is what the user clicks to show the dropdown -->
                     <HBox fx:id="profileSection" alignment="CENTER_RIGHT" spacing="10" styleClass="profile-section">
                         <Label fx:id="usernameLabel" text="Username" styleClass="username-label"/>
                         <StackPane>
-                            <Circle radius="18" styleClass="profile-circle"/>
-                            <Label fx:id="initialsLabel" text="U" styleClass="initials-label"/>
+                            <ImageView fx:id="dashboardProfileImage" fitWidth="36" fitHeight="36"/>
                         </StackPane>
                     </HBox>
-                    <!-- This VBox is the dropdown menu itself, initially hidden -->
                     <VBox fx:id="profileDropdown" styleClass="profile-dropdown"
                           visible="false" managed="false" alignment="TOP_RIGHT"
                           spacing="5">
@@ -52,14 +45,25 @@
         </HBox>
     </top>
 
-    <!-- CENTER CONTENT AREA (This is where Profile/Settings views will be loaded) -->
+    <!-- CENTER CONTENT -->
     <center>
-        <!-- I've added an fx:id here so we can reference this welcome screen from the controller -->
         <VBox fx:id="dashboardHomeView" alignment="CENTER" spacing="20">
             <Label fx:id="welcomeLabel" text="Welcome!" styleClass="welcome-text"/>
             <Label text="Select an option from the profile menu to get started." styleClass="info-text"/>
         </VBox>
     </center>
 
-</BorderPane>
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox spacing="15" styleClass="sidebar" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" left="10" right="10" bottom="10"/>
+            </padding>
+            <Label text="Menu" styleClass="sidebar-title"/>
+            <Button fx:id="managementButton" text="Management" onAction="#handleManagement" styleClass="sidebar-button"/>
+            <Button text="Reports" styleClass="sidebar-button"/>
+            <Button text="Settings" onAction="#handleSettings" styleClass="sidebar-button"/>
+        </VBox>
+    </left>
 
+</BorderPane>

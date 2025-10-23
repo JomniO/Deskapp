@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="Controllers.ManagementController"
+      alignment="CENTER" spacing="10"
+      style="-fx-background-color: white; -fx-padding: 20;">
+    <Label text="Management Panel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Button text="Add" fx:id="addButton" onAction="#handleAdd"/>
+    <Button text="Edit" fx:id="editButton" onAction="#handleEdit"/>
+    <Button text="Delete" fx:id="deleteButton" onAction="#handleDelete"/>
+</VBox>

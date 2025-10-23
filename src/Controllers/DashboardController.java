@@ -3,63 +3,64 @@ package Controllers;
 import Models.User;
 import Utils.SessionManager;
 import javafx.animation.FadeTransition;
-import javafx.animation.ScaleTransition;
-import javafx.animation.SequentialTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.event.ActionEvent;
 
+import java.io.File;
 import java.io.IOException;
 
 public class DashboardController {
 
-    @FXML private BorderPane mainPane;
-    @FXML private VBox dashboardHomeView; // The welcome screen VBox from the FXML
-    @FXML private Label usernameLabel;
-    @FXML private Label initialsLabel;
-    @FXML private HBox profileSection;
-    @FXML private VBox profileDropdown;
+    @FXML
+    private BorderPane mainPane;
+    @FXML
+    private VBox dashboardHomeView;
+    @FXML
+    private Label usernameLabel;
+    @FXML
+    private HBox profileSection;
+    @FXML
+    private VBox profileDropdown;
+    @FXML
+    private ImageView dashboardProfileImage;
 
     @FXML
     public void initialize() {
         User currentUser = SessionManager.getCurrentUser();
         if (currentUser != null) {
-            String username = currentUser.getUsername();
-            usernameLabel.setText(username);
-            if (username != null && !username.isEmpty()) {
-                initialsLabel.setText(String.valueOf(username.charAt(0)).toUpperCase());
-            }
+            usernameLabel.setText(currentUser.getUsername());
+            loadProfileImage(currentUser.getImage());
         }
-        // Set the initial view to the welcome screen
+
+        // Clip the profile image as a circle
+        Circle clip = new Circle(18, 18, 18);
+        dashboardProfileImage.setClip(clip);
+
         mainPane.setCenter(dashboardHomeView);
         profileSection.setOnMouseClicked(this::toggleProfileDropdown);
     }
 
     private void toggleProfileDropdown(MouseEvent event) {
         boolean isVisible = profileDropdown.isVisible();
-        if (isVisible) {
-            hideDropdown();
-        } else {
-            showDropdown();
-        }
+        if (isVisible) hideDropdown();
+        else showDropdown();
     }
 
-    /**
-     * Public method that allows child controllers to switch the view back to the main dashboard screen.
-     */
     public void showDashboardHome() {
-        if (dashboardHomeView != null) {
-            mainPane.setCenter(dashboardHomeView);
-        }
+        if (dashboardHomeView != null) mainPane.setCenter(dashboardHomeView);
     }
 
     @FXML
@@ -75,11 +76,11 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleLogout(MouseEvent event) {
+    private void handleLogout(ActionEvent event) {
         SessionManager.logout();
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/Resources/View/Login.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Login");
             stage.show();
@@ -88,19 +89,22 @@ public class DashboardController {
         }
     }
 
-    /**
-     * Loads a view into the center of the main BorderPane and passes a reference of this
-     * DashboardController to the new view's controller.
-     */
+    @FXML
+    private void handleManagement(ActionEvent event) {
+        try {
+            Parent managementView = FXMLLoader.load(getClass().getResource("/Resources/View/Management.fxml"));
+            mainPane.setCenter(managementView);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void loadView(String fxmlPath) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent view = loader.load();
-
-            // This is the crucial step: get the controller of the loaded view
             Object controller = loader.getController();
 
-            // Pass a reference of this controller to the child controller
             if (controller instanceof ProfileController) {
                 ((ProfileController) controller).setDashboardController(this);
             } else if (controller instanceof SettingsController) {
@@ -133,5 +137,27 @@ public class DashboardController {
         });
         ft.play();
     }
-}
 
+    public void loadProfileImage(String imagePath) {
+        Image image;
+
+        if (imagePath != null && !imagePath.isEmpty() && new File(imagePath).exists()) {
+            image = new Image(new File(imagePath).toURI().toString());
+        } else {
+            image = new Image(getClass().getResourceAsStream("/Resources/Images/default_profile.png"));
+        }
+
+        dashboardProfileImage.setImage(image);
+        dashboardProfileImage.setPreserveRatio(true);   // Important: preserve aspect ratio
+        dashboardProfileImage.setSmooth(true);          // Smooth scaling
+
+        // Fit the ImageView dimensions
+        dashboardProfileImage.setFitWidth(36);
+        dashboardProfileImage.setFitHeight(36);
+
+        // Create a circular clip dynamically
+        Circle clip = new Circle(dashboardProfileImage.getFitWidth() / 2, dashboardProfileImage.getFitHeight() / 2,
+                Math.min(dashboardProfileImage.getFitWidth(), dashboardProfileImage.getFitHeight()) / 2);
+        dashboardProfileImage.setClip(clip);
+    }
+}

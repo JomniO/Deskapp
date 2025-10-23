@@ -93,3 +93,36 @@
     -fx-font-weight: bold;
     -fx-text-fill: #EAEAEA;
 }
+.sidebar {
+    -fx-background-color: #1e1e2f;
+    -fx-padding: 20;
+    -fx-pref-width: 180;
+    -fx-border-width: 0 2 0 0;
+    -fx-border-color: #2e2e3e;
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 15 0;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 14px;
+    -fx-pref-width: 150;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #3a3a5a;
+    -fx-text-fill: #00e5ff;
+}
+.header-title  {
+    -fx-text-fill: linear-gradient(to right, #00c6ff, #0072ff);
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,255,255,0.3), 15, 0, 0, 0);
+}
