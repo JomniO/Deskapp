@@ -1,13 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="Controllers.ManagementController"
-      alignment="CENTER" spacing="10"
-      style="-fx-background-color: white; -fx-padding: 20;">
+      spacing="10"
+      alignment="TOP_CENTER"
+      style="-fx-background-color: radial-gradient(radius 150%, #0F2027, #203A43, #2C5364);">
+
     <Label text="Management Panel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-    <Button text="Add" fx:id="addButton" onAction="#handleAdd"/>
-    <Button text="Edit" fx:id="editButton" onAction="#handleEdit"/>
-    <Button text="Delete" fx:id="deleteButton" onAction="#handleDelete"/>
+
+    <!-- 🔍 Search & Sort Bar -->
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="searchField" promptText="Search..." prefWidth="200"/>
+        <ComboBox fx:id="sortByComboBox" prefWidth="150"/>
+    </HBox>
+
+    <!-- 📋 TableView -->
+    <TableView fx:id="tableView" prefHeight="400" prefWidth="500">
+        <columns>
+            <TableColumn fx:id="idColumn" text="Id" prefWidth="50"/>
+            <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+            <TableColumn fx:id="emailColumn" text="Email" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <!-- ⚙️ Action Buttons -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Add" fx:id="addButton" onAction="#handleAdd"/>
+        <Button text="Edit" fx:id="editButton" onAction="#handleEdit"/>
+        <Button text="Delete" fx:id="deleteButton" onAction="#handleDelete"/>
+    </HBox>
+
 </VBox>

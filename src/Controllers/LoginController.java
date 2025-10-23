@@ -115,25 +115,21 @@ public class LoginController {
      */
     private void loadDashboard(ActionEvent event) {
         try {
-            URL dashboardUrl = getClass().getResource("/Resources/View/Dashboard.fxml");
-            if (dashboardUrl == null) {
-                showNotification("Error: Dashboard.fxml not found. Check path.", false);
-                System.err.println("Failed to load FXML. The file '/Resources/View/Dashboard.fxml' was not found in the classpath.");
-                return;
-            }
-
-            // <<< FIX 2: Changed to create an instance of FXMLLoader first.
-            FXMLLoader loader = new FXMLLoader(dashboardUrl);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Resources/View/Dashboard.fxml"));
             Parent dashboardRoot = loader.load();
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(dashboardRoot);
+            Scene scene = new Scene(dashboardRoot, 1024, 768);
             stage.setScene(scene);
             stage.setTitle("Dashboard");
-            stage.setMinWidth(900);
-            stage.setMinHeight(600);
+
+            // ✅ Allow resizing and fullscreen
+            stage.setMinWidth(1024);
+            stage.setMinHeight(768);
+
             stage.centerOnScreen();
             stage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
             showNotification("Failed to load the dashboard view: " + e.getMessage(), false);
@@ -144,9 +140,15 @@ public class LoginController {
     private void handleSignupButton(ActionEvent event) throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/Resources/View/Signup.fxml"));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Sign Up");
+
+        Scene scene = new Scene(root, 1024, 768);
+        stage.setScene(scene);
+        stage.setTitle("Login");
+        stage.setMinWidth(1024);
+        stage.setMinHeight(768);
+        stage.centerOnScreen();
         stage.show();
+
     }
 
     private void showNotification(String message, boolean success) {

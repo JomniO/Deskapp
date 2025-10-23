@@ -81,9 +81,16 @@ public class DashboardController {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/Resources/View/Login.fxml"));
             Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
+
+            Scene scene = new Scene(root, 1024, 768);
+            stage.setScene(scene);
             stage.setTitle("Login");
+            stage.setMinWidth(1024);
+            stage.setMinHeight(768);
+
+            stage.centerOnScreen();
             stage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
